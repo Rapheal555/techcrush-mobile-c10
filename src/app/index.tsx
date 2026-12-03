@@ -1,28 +1,45 @@
-import { Text, View, Image, StyleSheet, ScrollView } from "react-native";
+import { Text, View, Image, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { myStyles } from "@/styles/main";
+
+import {Card} from  '@/components/Card'
+import { MyButton } from "@/components/MyButton";
 
 export default function HomeScreen() {
+
+  const handleCard = ()=>{
+    alert('card pressed')
+  }
 
   return (
     <SafeAreaView>
       <ScrollView>
-        <View style={myStyles.card}>
-          <Text style={myStyles.text}> Welcome </Text>
-        </View>
-        <View style={myStyles.card}>
-          <Text style={myStyles.text}> Goodbye </Text>
-        </View>
-        <View style={myStyles.card}>
-          <Text> Welcome </Text>
-        </View>
-        <View style={myStyles.card}>
+        <Card onPress={handleCard}>
           <Text> Goodbye </Text>
-        </View>
-        <View style={{flex:1, justifyContent:'center', alignItems:'center'}}>
+        </Card>
+        <MyButton title="register" />
+        <Card>
+          <Text> Goodbye </Text>
+        </Card>
+        <MyButton title="login" />
+        <Card>
+          <Text> Goodbye </Text>
+        </Card>
+        <Card>
+          <Text> Goodbye </Text>
+        </Card>
+        <View
+          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+        >
           <Image
             source={require("@/assets/images/tutorial-web.png")}
             style={myStyles.imag}
           />
+
+          <Card>
+            <Text> Goodbye </Text>
+            <Text> Goodbye </Text>
+          </Card>
           <Image
             source={{
               uri: "https://media.istockphoto.com/id/1457433817/photo/group-of-healthy-food-for-flexitarian-diet.jpg?s=612x612&w=0&k=20&c=v48RE0ZNWpMZOlSp13KdF1yFDmidorO2pZTu2Idmd3M=",
@@ -37,8 +54,3 @@ export default function HomeScreen() {
 
 
 
-const myStyles = StyleSheet.create({
-  imag: { width: 300, height: 300, marginBottom:20, borderRadius:20 },
-  card: { padding: 20, backgroundColor: "green", margin: 20, borderRadius: 10 },
-  text: {color:'white'}
-});
