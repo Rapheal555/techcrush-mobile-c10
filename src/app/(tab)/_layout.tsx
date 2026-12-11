@@ -3,13 +3,15 @@ import { Tabs } from "expo-router";
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{title:'Techcrush'}}>
+    <Tabs  screenOptions={{title:'Techcrush',tabBarStyle:{ borderRadius:50,  margin:30, backgroundColor:''},  }}>
       <Tabs.Screen
         options={{
-          headerShown: false,
+          
+         headerShown:false,
           title: "Dashboard",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
+           
               name={focused ? "home" : "home-outline"}
               size={size}
               color={color}
