@@ -1,18 +1,29 @@
-import { Text, View, TextInput } from "react-native";
+import { KeyboardTypeOptions, Text, TextInput, View } from "react-native";
+
 
 interface MyInputProps {
   title: string;
-  placeholder?:string;
-  
+  placeholder?: string;
+  value?: string;
+  onChangeText?: (t: string) => void;
+  keyboardType?: KeyboardTypeOptions;
 }
 
-export const MyInput = ({ title, placeholder }: MyInputProps) => {
+export const MyInput = ({
+  title,
+  placeholder,
+  onChangeText,
+  value,
+  keyboardType,
+}: MyInputProps) => {
   return (
     <View style={{ margin: 10, padding: 20, borderColor: "blue" }}>
       <Text>{title}</Text>
       <TextInput
+        value={value}
+        onChangeText={onChangeText}
         secureTextEntry={false}
-        keyboardType="number-pad"
+        keyboardType={keyboardType}
         placeholder={placeholder}
         placeholderTextColor={"red"}
         style={{
