@@ -4,11 +4,20 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { MyButton } from "@/components/MyButton";
 import {useState} from 'react'
+import {useUser} from '@/store/userStore'
 
 export default function SignIn(){
-  const [email, setEmail] = useState('');
-  const [firstName, setFirstName] = useState('')
-  const [lastName, setLastName] = useState('')
+  // const [email, setEmail] = useState('');
+  // const [firstName, setFirstName] = useState('')
+  // const [lastName, setLastName] = useState('')
+
+
+
+  const {email, firstName, lastName, updateEmail, updateFirstName, updateLastName} = useUser((state) => state);
+
+
+
+
 
     const router = useRouter();
 
@@ -26,20 +35,20 @@ export default function SignIn(){
           <View>
             <MyInput
               value={firstName}
-              onChangeText={(text: string) => setFirstName(text)}
+              onChangeText={(text: string) => updateFirstName(text)}
               title="First Name"
               placeholder="Enter name"
             />
             <MyInput
               value={lastName}
-              onChangeText={(text: string) => setLastName(text)}
+              onChangeText={(text: string) => updateLastName(text)}
               title="Last Name"
               placeholder="Enter name"
             />
             <MyInput
               keyboardType="email-address"
               value={email}
-              onChangeText={(text: string) => setEmail(text)}
+              onChangeText={(text: string) => updateEmail(text)}
               title="Email"
               placeholder="Enter email"
             />
