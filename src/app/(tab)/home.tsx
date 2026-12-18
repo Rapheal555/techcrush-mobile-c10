@@ -9,9 +9,8 @@ export default function Home() {
     <SafeAreaView>
       <ScrollView>
         <View>
-          <MyInput title="First Name" placeholder="Enter name" />
-          <Text style={{ fontSize: 30 }}>Welcome to Home page {firstName}</Text>
-          <Text style={{ fontSize: 30 }}>Your email is: {email}</Text>
+          <Text style={{ fontSize: 24 }}>Welcome to Home page {firstName}</Text>
+          <Text style={{ fontSize: 24 }}>Your email is: {email}</Text>
         </View>
       </ScrollView>
     </SafeAreaView>

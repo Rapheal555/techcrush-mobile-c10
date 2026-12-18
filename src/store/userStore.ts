@@ -1,29 +1,38 @@
 import { create } from "zustand";
 
-interface userState {
+interface useUserProp {
   email: string;
   firstName: string;
   lastName: string;
-
+  user: {
+    userName: string;
+    profilePicture: string;
+    age: number;
+    email: string;
+    isVerified: boolean;
+  };
+  products: [];
   updateEmail: (value: string) => void;
   updateFirstName: (value: string) => void;
   updateLastName: (value: string) => void;
+  updateProducts: (value: []) => void;
 }
 
-export const useUser = create<userState>((set) => ({
+
+export const useUser = create<useUserProp>((set) => ({
   email: "",
   firstName: "",
   lastName: "",
+  user: {
+    userName: "",
+    profilePicture: "",
+    age: 0,
+    email: "",
+    isVerified: false,
+  },
+  products: [],
   updateEmail: (value: string) => set({ email: value }),
   updateFirstName: (value: string) => set({ firstName: value }),
   updateLastName: (value: string) => set({ lastName: value }),
+  updateProducts: (value: []) => set({ products: value }),
 }));
-
- 
-
-// const useBear = create((set) => ({
-//   bears: 0,
-//   increasePopulation: () => set((state:number) => ({ bears: state.bears + 1 })),
-//   removeAllBears: () => set({ bears: 0 }),
-//   updateBears: (newBears:number) => set({ bears: newBears }),
-// }));
