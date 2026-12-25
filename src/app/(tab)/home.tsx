@@ -10,6 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 
 interface Note{
+  id: number;
   title: string;
   body: string;
 }
@@ -39,13 +40,20 @@ const getData = async () => {
     // await AsyncStorage.setItem("body", body);
 
     await db.runAsync(
-      "INSERT INTO notes (title, body) VALUES (?, ?)", title, body
+      "INSERT INTO notes (title, body) VALUES (?, ?)", title,  body
     );
-
     getData();
     setBody("");
     setTitle("");
   };
+
+  const deleteNote = async (id:number)=>{
+    // await AsyncStorage.removeItem('body')
+    // await AsyncStorage.removeItem('title')
+    await db.runAsync("DELETE FROM notes WHERE id = ?", [id]);
+    getData();
+    alert('Deleted successfuly')
+  }
 
   return (
     <SafeAreaView>
@@ -75,6 +83,7 @@ const getData = async () => {
             <Card key={index}>
               <Text>Title: {note.title} </Text>
               <Text>Body: {note.body} </Text>
+              <MyButton onPress={() => deleteNote(note.id)} title="Delete" />
             </Card>
           ))}
         </ScrollView>
